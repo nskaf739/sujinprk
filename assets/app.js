@@ -106,7 +106,6 @@ function orderPage(){
     '<p class="type" style="color:var(--muted);margin-bottom:20px">Series 01 \u2013 Year of 2027</p>'+
     '<h1>Art <mark>calendar</mark></h1>'+
     '<p class="lead"><strong>Twelve paintings, one calendar for 2027.</strong> Every page is one of my own paintings. Order yours, then have it shipped to your home or get it from me in person.</p>'+
-    '<div class="actions"><a class="btn line" href="#art">See all paintings included in this calendar</a></div>'+
     '<img class="studio shop-main" src="'+STUDIO+'" alt="The art calendar 2027 on a window sill">'+
     '<div class="gallery shop-gal">'+CAL_GALLERY.map(function(src,n){return calfig(src,CAL_INFO[n],"Calendar photo "+(n+1))}).join("")+'</div>'+
   '</div>'+
@@ -143,7 +142,8 @@ function orderPage(){
     '<li>Width: 21.0 cm \u00d7 height: 14.8 cm</li>'+
     '<li>Monthly calendar, 15 sheets (12 months + 2 cover sheets + 1 closing sheet)</li>'+
   '</ul></div></div></section>'+
-  ''+stone()+'</div>';
+  '<section class="sec" style="padding-top:0"><div class="wrap"><div class="actions"><a class="btn line" href="#art">See all paintings included in this calendar</a></div></div></section>'+
+  stone()+'</div>';
   var f=document.getElementById("orderform");
   lightbox(app.querySelectorAll(".shop-main,.shop-gal img"));
   var go=app.querySelector("[data-go]");

@@ -61,7 +61,7 @@ function art(){
     '<p class="lead" style="margin-top:14px">Hiya, thanks for visiting my gallery!</p></div></section>'+
   '<section class="sec"><div class="wrap"><p class="type galcap">Series 01 \u2013 Year of 2027</p><div class="gallery">'+ART_GALLERY.map(function(src,n){return fig(src,ART_INFO[n],"Artwork "+(n+1))}).join("")+'</div></div></section>'+
   '<section class="sec"><div class="wrap"><p class="type galcap">Series 02 \u2013 Ambiguity of Awareness</p><div class="gallery">'+NEW_GALLERY.map(function(src,n){return fig(src,NEW_INFO[n],"New artwork "+(n+1))}).join("")+'</div></div></section>'+
-  '<section class="sec"><div class="wrap"><p class="type galcap">More paintings</p><div class="gallery land more">'+MORE_GALLERY.map(function(src,n){return fig(src,MORE_INFO[n],"Painting "+(n+1))}).join("")+'</div></div></section>'+
+  '<section class="sec"><div class="wrap"><p class="type galcap">Series 03 \u2013 Organic</p><div class="gallery land more">'+MORE_GALLERY.map(function(src,n){return fig(src,MORE_INFO[n],"Painting "+(n+1))}).join("")+'</div></div></section>'+
   /* Organic row hidden for now: add it back here with ORG_GALLERY/ORG_INFO */
   '<section class="sec"><div class="wrap"><a class="pill" href="#shop">Visit shop</a></div></section>'+
   stone()+'</div>';

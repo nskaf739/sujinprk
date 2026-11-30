@@ -489,3 +489,10 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 
 /* chrome stone: bottom right corner, turned 90 degrees to the left */
 .stone{margin:30px 2vw 8px auto!important;transform:rotate(-90deg);transform-origin:center}
+
+/* hot news text is a link to the shop: grows on hover */
+.news-link{display:inline-block;color:inherit;text-decoration:none;transform-origin:left center;transition:transform .2s ease}
+.news-link:hover,.news-link:focus-visible{transform:scale(1.12)}
+.news-link h3{margin:0}
+@media(max-width:900px){.news-link{transform-origin:center}}
+@media(prefers-reduced-motion:reduce){.news-link{transition:none}}

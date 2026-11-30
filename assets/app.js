@@ -47,8 +47,7 @@ function home(){
   '<section class="sec soon"><div class="wrap">'+(window.HIYA_SVG||'<img class="hiya" src="assets/img/hiya-handwriting.png" alt="hiya! 안녕." width="1122" height="409">')+'</div></section>'+
   '<section class="sec news"><div class="wrap"><img class="hotnews" src="assets/img/hot-news.png" alt="hot news" width="1486" height="341">'+
     '<div class="notes">'+
-      '<article class="news-item"><h3 class="hand-bold">Calendar order available now</h3><a class="pill" href="#shop">Order</a><img src="assets/img/hero-cover.jpg" alt="Art calendar 2027, September page" loading="lazy"></article>'+
-      '<article class="news-item"><h3 class="hand-bold">most recent painting</h3><a class="pill" href="#art">See art</a><img src="assets/img/news-painting.jpg" alt="Series 02 \u2013 Ambiguity of Awareness, painting with four eyes" loading="lazy"><p class="type">Series 02 \u2013 Ambiguity of Awareness</p></article>'+
+      '<article class="news-item"><h3 class="hand-bold">Calendar order available now</h3></article>'+
     '</div></div></section>'+
   '</div>';
 }

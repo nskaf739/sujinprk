@@ -490,3 +490,6 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 /* header: no background, nav (Home, stones, labels) floats over the page */
 .top{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
 .top .wrap{background:none!important}
+
+/* chrome stone: bottom right corner, turned 90 degrees to the left */
+.stone{margin:30px 2vw 8px auto!important;transform:rotate(-90deg);transform-origin:center}

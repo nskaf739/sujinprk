@@ -531,3 +531,4 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 /* hot news text: same font as the ART / SHOP labels */
 .news-link h3,.news-link h3.hand-bold{font-family:var(--body)!important;font-weight:500!important;font-synthesis:none;text-transform:uppercase;letter-spacing:.1em!important;font-size:1.05rem!important;line-height:1.3;white-space:normal}
 .shop-left .lead{margin-bottom:32px}
+.shop-gal{align-items:flex-start}

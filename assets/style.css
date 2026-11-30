@@ -486,3 +486,7 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 }
 /* stone sits above the bottom line instead of covering the © text */
 .stone{margin-bottom:8px!important}
+
+/* header: no background, nav (Home, stones, labels) floats over the page */
+.top{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}
+.top .wrap{background:none!important}

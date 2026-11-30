@@ -520,3 +520,4 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 .lb-prev{left:clamp(4px,2vw,28px)}
 .lb-next{right:clamp(4px,2vw,28px)}
 @media(max-width:700px){.lb-nav{font-size:2.8rem;padding:6px 10px;top:auto;bottom:34px;margin:0}.lb-prev{left:8px}.lb-next{right:8px}.lb-fig{max-width:94vw}.lb-img{max-height:70vh}}
+.gallery.more img{height:clamp(170px,30vh,260px)}

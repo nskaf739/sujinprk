@@ -505,3 +505,18 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
   .news-item{align-items:flex-start;text-align:left}
   .news-link{transform-origin:left center}
 }
+
+/* ===== photo viewer ===== */
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;animation:lbIn .18s ease}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+.lb-fig{margin:0;max-width:min(88vw,1300px);display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb-img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-cap{color:#eee;text-align:center;font-size:.78rem;letter-spacing:.05em;max-width:70ch}
+.lb-count{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#bbb;font-size:.72rem;letter-spacing:.08em}
+.lb button{font-family:var(--body);background:none;border:0;color:#fff;cursor:pointer;line-height:1;opacity:.85;transition:opacity .15s,transform .15s}
+.lb button:hover,.lb button:focus-visible{opacity:1;transform:scale(1.12)}
+.lb-x{position:absolute;top:14px;right:20px;font-size:2.8rem;padding:4px 10px}
+.lb-nav{position:absolute;top:50%;margin-top:-1.5rem;font-size:3.6rem;padding:8px 18px}
+.lb-prev{left:clamp(4px,2vw,28px)}
+.lb-next{right:clamp(4px,2vw,28px)}
+@media(max-width:700px){.lb-nav{font-size:2.8rem;padding:6px 10px;top:auto;bottom:34px;margin:0}.lb-prev{left:8px}.lb-next{right:8px}.lb-fig{max-width:94vw}.lb-img{max-height:70vh}}

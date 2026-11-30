@@ -64,6 +64,37 @@ function art(){
   stone()+'</div>';
 }
 
+/* ===== image viewer: click a photo to see it bigger, with close (x) and back/forward arrows ===== */
+function lightbox(imgs){
+  var list=Array.prototype.slice.call(imgs); if(!list.length) return;
+  var idx=0, box=null, lastFocus=null, startX=null;
+  function cap(i){var fc=list[i].parentNode&&list[i].parentNode.querySelector&&list[i].parentNode.querySelector("figcaption");
+    return fc?Array.prototype.map.call(fc.children,function(c){return c.textContent}).filter(Boolean).join(" \u2013 "):list[i].alt}
+  function show(i){idx=(i+list.length)%list.length;
+    var im=box.querySelector(".lb-img");im.src=list[idx].currentSrc||list[idx].src;im.alt=list[idx].alt;
+    box.querySelector(".lb-cap").textContent=cap(idx);
+    box.querySelector(".lb-count").textContent=(idx+1)+" / "+list.length}
+  function close(){if(!box)return;document.removeEventListener("keydown",key);document.body.style.overflow="";box.remove();box=null;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  function key(e){if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(idx-1);else if(e.key==="ArrowRight")show(idx+1)}
+  function open(i){
+    lastFocus=document.activeElement;
+    box=document.createElement("div");box.className="lb";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Photo viewer");
+    box.innerHTML='<button class="lb-x" aria-label="Close">\u00d7</button><button class="lb-nav lb-prev" aria-label="Previous photo">\u2039</button><figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap type"></figcaption></figure><button class="lb-nav lb-next" aria-label="Next photo">\u203a</button><div class="lb-count type"></div>';
+    document.body.appendChild(box);document.body.style.overflow="hidden";
+    box.querySelector(".lb-x").addEventListener("click",close);
+    box.querySelector(".lb-prev").addEventListener("click",function(e){e.stopPropagation();show(idx-1)});
+    box.querySelector(".lb-next").addEventListener("click",function(e){e.stopPropagation();show(idx+1)});
+    box.addEventListener("click",function(e){if(e.target===box||e.target.classList.contains("lb-fig"))close()});
+    box.addEventListener("touchstart",function(e){startX=e.touches[0].clientX},{passive:true});
+    box.addEventListener("touchend",function(e){if(startX===null)return;var d=e.changedTouches[0].clientX-startX;startX=null;if(Math.abs(d)>50)show(idx+(d<0?1:-1))});
+    document.addEventListener("keydown",key);
+    show(i);box.querySelector(".lb-x").focus();
+  }
+  list.forEach(function(im,i){im.style.cursor="zoom-in";im.setAttribute("tabindex","0");im.setAttribute("role","button");
+    im.addEventListener("click",function(){open(i)});
+    im.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(i)}})});
+}
+
 function orderPage(){
   app.innerHTML='<div><section class="sub tight"><div class="wrap">'+
     '<div class="crumb type"><a href="#home">Home</a><span>/</span><span>Shop</span></div>'+
@@ -111,6 +142,7 @@ function orderPage(){
   '</ul></div></div></section>'+
   ''+stone()+'</div>';
   var f=document.getElementById("orderform");
+  lightbox(app.querySelectorAll(".shop-main,.shop-gal img"));
   var go=app.querySelector("[data-go]");
   if(go)go.addEventListener("click",function(e){e.preventDefault();f.scrollIntoView({behavior:"smooth",block:"start"})});
   function upd(){

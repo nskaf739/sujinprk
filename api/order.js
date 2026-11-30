@@ -2,10 +2,45 @@
 // creates one row in the Notion database "Orders Overview".
 // NOTION_TOKEN and NOTION_DATABASE_ID are set in Vercel (never in the browser code).
 
+const nodemailer = require("nodemailer");
+
 const PRICE = 12; // EUR per calendar
 const shipCost = q => (q <= 2 ? 2.9 : q === 3 ? 4.19 : q <= 5 ? 5.19 : 7.69); // DHL at cost
 const clean = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
 
+
+// Tells the shop owner about a new order (optional: only if GMAIL_USER and GMAIL_APP_PASSWORD are set in Vercel).
+// A failing email must never make the customer's order fail, so errors are only logged.
+async function notifyOwner(o) {
+  const user = process.env.GMAIL_USER, pass = process.env.GMAIL_APP_PASSWORD;
+  if (!user || !pass) return;
+  try {
+    const transport = nodemailer.createTransport({
+      host: "smtp.gmail.com", port: 587, secure: false, auth: { user, pass },
+      connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 10000,
+    });
+    const total = "\u20ac" + o.total.toFixed(2).replace(/\.00$/, "");
+    await transport.sendMail({
+      from: "sujinprk.com shop <hello@sujinprk.com>",
+      to: process.env.NOTIFY_TO || user,
+      subject: "New order: " + o.qty + " x Art Calendar 2027 (" + total + ")",
+      text: [
+        "New order on sujinprk.com",
+        "",
+        "Name: " + o.name,
+        "Email: " + o.email,
+        "Quantity: " + o.qty,
+        "Delivery: " + o.delivery,
+        o.address ? "Address: " + o.address : null,
+        "Total to pay: " + total,
+        "",
+        "Set the status to Paid in Notion once the payment has arrived.",
+      ].filter(x => x !== null).join("\n"),
+    });
+  } catch (e) {
+    console.error("Owner notification failed", e && e.message);
+  }
+}
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -75,6 +110,7 @@ module.exports = async (req, res) => {
       console.error("Notion error", r.status, await r.text());
       return res.status(502).json({ error: "Could not save order" });
     }
+    await notifyOwner({ name: first + " " + last, email, qty, delivery, address, total });
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error(e);

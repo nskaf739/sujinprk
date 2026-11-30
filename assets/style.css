@@ -441,3 +441,18 @@ svg.hiya path{stroke-dasharray:1;stroke-dashoffset:1;animation:hiyaDraw var(--t)
   .news-item{width:100%}
   .news-item img{width:100%;height:auto}
 }
+
+/* ===== shop page: text + main photo + photo gallery on the left, order form on the right ===== */
+.shop-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,4vw,64px);align-items:start}
+.shop-left{min-width:0}
+.shop-left .lead{max-width:none}
+.shop-left .actions{margin:22px 0 30px}
+.shop-main{width:100%;max-width:none}
+.shop-gal{margin-top:10px;padding:14px 4px 22px}
+.shop-gal img{height:clamp(150px,22vh,220px)}
+.shop-right{position:sticky;top:24px;min-width:0}
+.shop-right .order{max-width:none;margin:0}
+@media(max-width:900px){
+  .shop-grid{grid-template-columns:1fr}
+  .shop-right{position:static}
+}

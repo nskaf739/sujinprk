@@ -521,3 +521,9 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 .lb-next{right:clamp(4px,2vw,28px)}
 @media(max-width:700px){.lb-nav{font-size:2.8rem;padding:6px 10px;top:auto;bottom:34px;margin:0}.lb-prev{left:8px}.lb-next{right:8px}.lb-fig{max-width:94vw}.lb-img{max-height:70vh}}
 .gallery.more img{height:clamp(170px,30vh,260px)}
+
+/* home desktop: hot news a bit further toward the center */
+@media(min-width:901px){
+  .home-split{grid-template-columns:minmax(360px,34%) minmax(0,1fr)}
+  .home-split .news{padding-left:clamp(40px,7vw,120px)}
+}

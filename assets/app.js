@@ -43,14 +43,14 @@ function renderChips(cur){
 function stone(){return '<img class="stone" src="'+STONE+'" alt="">'}
 
 function home(){
-    app.innerHTML='<div>'+
+    app.innerHTML='<div class="home-split">'+
   '<section class="sec soon"><div class="wrap">'+(window.HIYA_SVG||'<img class="hiya" src="assets/img/hiya-handwriting.png" alt="hiya! 안녕." width="1122" height="409">')+'</div></section>'+
   '<section class="sec news"><div class="wrap"><img class="hotnews" src="assets/img/hot-news.png" alt="hot news" width="1486" height="341">'+
     '<div class="notes">'+
       '<article class="news-item"><h3 class="hand-bold">Calendar order available now</h3><a class="pill" href="#shop">Order</a><img src="assets/img/hero-cover.jpg" alt="Art calendar 2027, September page" loading="lazy"></article>'+
       '<article class="news-item"><h3 class="hand-bold">most recent painting</h3><a class="pill" href="#art">See art</a><img src="assets/img/news-painting.jpg" alt="Series 02 \u2013 Ambiguity of Awareness, painting with four eyes" loading="lazy"><p class="type">Series 02 \u2013 Ambiguity of Awareness</p></article>'+
     '</div></div></section>'+
-  stone()+'</div>';
+  '</div>';
 }
 
 function art(){
@@ -69,29 +69,15 @@ function orderPage(){
   app.innerHTML='<div><section class="sub tight"><div class="wrap">'+
     '<div class="crumb type"><a href="#home">Home</a><span>/</span><span>Shop</span></div>'+
     '</div></section>'+
-  '<section class="hero"><div class="wrap hero-grid"><div>'+
+  '<section class="hero shop"><div class="wrap shop-grid"><div class="shop-left">'+
     '<p class="type" style="color:var(--muted);margin-bottom:20px">Series 01 \u2013 Year of 2027</p>'+
     '<h1>Art <mark>calendar</mark></h1>'+
     '<p class="lead"><strong>Twelve paintings, one calendar for 2027.</strong> Every page is one of my own paintings. Order yours, then have it shipped to your home or get it from me in person.</p>'+
-    '<div class="actions"><a class="pill" href="#orderform" data-go="orderform">Order a calendar</a><a class="btn line" href="#art">See all paintings included in this calendar</a></div>'+
-  '</div><div class="polwrap"><img class="studio" src="'+STUDIO+'" alt="The art calendar 2027 on a window sill">'+
-    '</div></div></section>'+
-
-  '<section class="sec"><div class="wrap"><article class="letter sheet"><p class="type lh">Dear friend,</p>'+
-    '<p>This series explores art as a way of navigating emotional uncertainty. When emotions resist clear naming or expression, visual language can give form to the intangible.</p>'+
-    '<p>Through animals and abstract, graphic elements, emotions are translated into symbolic representations. What is difficult to articulate becomes perceptible, opening a space for reflection and understanding.</p>'+
-    '<p class="type lh">Beauty lies in contrast and ambiguity.</p>'+
-    '<p>This edition explores how emotions can become tangible without losing their complexity or having the goal to resolve their ambiguity. By balancing detailed perception with abstract form, the compositions invite you to embrace ambiguity as an essential part of that complexity, rather than searching for a definitive interpretation.</p>'+
-    '<p class="lh sign">\u2013 Love, Sujin</p>'+
-  '</article></div></section>'+
-  '<section class="sec"><div class="wrap"><p class="type galcap">The calendar \u00b7 Year of 2027</p><div class="gallery">'+CAL_GALLERY.map(function(src,n){return calfig(src,CAL_INFO[n],"Calendar photo "+(n+1))}).join("")+'</div></div></section>'+
-  '<section class="sec" style="padding-top:0"><div class="wrap"><div class="specs"><p class="type galcap">Product details</p><ul class="type">'+
-    '<li>300 gsm high-quality matte print (metal spiral, Wire-O binding)</li>'+
-    '<li>Spiral colour: black</li>'+
-    '<li>Width: 21.0 cm \u00d7 height: 14.8 cm</li>'+
-    '<li>Monthly calendar, 15 sheets (12 months + 2 cover sheets + 1 closing sheet)</li>'+
-  '</ul></div></div></section>'+
-  '<section class="sec"><div class="wrap"><form class="order sheet" id="orderform" novalidate>'+
+    '<div class="actions"><a class="btn line" href="#art">See all paintings included in this calendar</a></div>'+
+    '<img class="studio shop-main" src="'+STUDIO+'" alt="The art calendar 2027 on a window sill">'+
+    '<div class="gallery shop-gal">'+CAL_GALLERY.map(function(src,n){return calfig(src,CAL_INFO[n],"Calendar photo "+(n+1))}).join("")+'</div>'+
+  '</div>'+
+  '<div class="shop-right"><form class="order sheet" id="orderform" novalidate>'+
     '<div class="row2"><div class="field"><label for="f-first">First name</label><input type="text" id="f-first" name="first" autocomplete="given-name" required></div>'+
     '<div class="field"><label for="f-last">Last name</label><input type="text" id="f-last" name="last" autocomplete="family-name" required></div></div>'+
     '<div class="field"><label for="f-mail">Email</label><input type="email" id="f-mail" name="email" autocomplete="email" required></div>'+
@@ -108,7 +94,23 @@ function orderPage(){
     '<div class="total"><span class="type calc" id="calc"></span><span class="sum" id="sum"></span></div>'+
     '<div class="err" id="err" role="alert"></div>'+
     '<div class="formact"><button class="pill" type="submit">Place order</button><span class="type" style="color:var(--muted)">You pay after ordering.</span></div>'+
-  '</form></div></section>'+stone()+'</div>';
+  '</form></div>'+
+  '</div></section>'+
+
+  '<section class="sec"><div class="wrap"><article class="letter sheet"><p class="type lh">Dear friend,</p>'+
+    '<p>This series explores art as a way of navigating emotional uncertainty. When emotions resist clear naming or expression, visual language can give form to the intangible.</p>'+
+    '<p>Through animals and abstract, graphic elements, emotions are translated into symbolic representations. What is difficult to articulate becomes perceptible, opening a space for reflection and understanding.</p>'+
+    '<p class="type lh">Beauty lies in contrast and ambiguity.</p>'+
+    '<p>This edition explores how emotions can become tangible without losing their complexity or having the goal to resolve their ambiguity. By balancing detailed perception with abstract form, the compositions invite you to embrace ambiguity as an essential part of that complexity, rather than searching for a definitive interpretation.</p>'+
+    '<p class="lh sign">\u2013 Love, Sujin</p>'+
+  '</article></div></section>'+
+  '<section class="sec" style="padding-top:0"><div class="wrap"><div class="specs"><p class="type galcap">Product details</p><ul class="type">'+
+    '<li>300 gsm high-quality matte print (metal spiral, Wire-O binding)</li>'+
+    '<li>Spiral colour: black</li>'+
+    '<li>Width: 21.0 cm \u00d7 height: 14.8 cm</li>'+
+    '<li>Monthly calendar, 15 sheets (12 months + 2 cover sheets + 1 closing sheet)</li>'+
+  '</ul></div></div></section>'+
+  ''+stone()+'</div>';
   var f=document.getElementById("orderform");
   var go=app.querySelector("[data-go]");
   if(go)go.addEventListener("click",function(e){e.preventDefault();f.scrollIntoView({behavior:"smooth",block:"start"})});

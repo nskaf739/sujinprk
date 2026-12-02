@@ -96,7 +96,8 @@ async function main() {
     const p = page.properties;
     const name = text(p["Name"] && p["Name"].title).trim();
     const email = p["E-Mail"] && p["E-Mail"].email;
-    const quantity = (p["Nummer"] && p["Nummer"].number) || 1;
+    const qp = p["Amount"] || p["Nummer"];
+    const quantity = (qp && qp.number) || 1;
     const delivery = (p["Auswählen"] && p["Auswählen"].select && p["Auswählen"].select.name) || "Receive it in person";
     if (!email) { console.error(`Skipping "${name}": no email address`); failed++; continue; }
     const firstName = name.split(/\s+/)[0] || "there";

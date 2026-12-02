@@ -85,7 +85,7 @@ module.exports = async (req, res) => {
     properties: {
       "Name": { title: [{ text: { content: first + " " + last } }] },
       "E-Mail": { email: email },
-      "Nummer": { number: qty },
+      "Amount": { number: qty },
       "Datum": { date: { start: date } },
       "Auswählen": { select: { name: delivery } },
       "Status": { select: { name: "New" } },

@@ -88,7 +88,7 @@ function artwork(slug){
     '<div class="aw-art"><img class="aw-img" src="'+a.src+'" alt="'+esc(a.title)+', painting by Sujin Park">'+
       '<div class="aw-info type"><span>Title: '+esc(a.title)+'</span><span>Date: '+esc(a.date)+'</span></div>'+
       '<a class="btn line aw-back" href="#art" data-back="series02">\u2190 Back to gallery</a></div>'+
-    '<div class="aw-poem"><article class="letter sheet poem"><p class="type lh">'+esc(a.poemTitle)+'<br>'+esc(a.poemDate)+'</p>'+poem+'</article></div>'+
+    '<div class="aw-poem"><article class="letter sheet poem"><h2 class="poem-title">'+esc(a.poemTitle)+'</h2><p class="poem-date">'+esc(a.poemDate)+'</p>'+poem+'</article></div>'+
   '</div></section></div>';
   lightbox(app.querySelectorAll(".aw-img"));
   return true;

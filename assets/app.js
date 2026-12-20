@@ -34,7 +34,7 @@ function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").repl
 function calfig(src,info,alt){return '<figure><img src="'+src+'" alt="'+alt+'" loading="lazy"><figcaption class="type"><span>'+esc(info.title)+'</span><span>'+esc(info.notes)+'</span></figcaption></figure>'}
 function fig(src,info,alt){info=info||{};function v(k){return info[k]&&String(info[k]).trim()?esc(info[k]):"-"}
   var im='<img src="'+src+'" alt="'+alt+'" loading="lazy">';
-  if(info.page)im='<a class="artlink" href="#art/'+info.page+'" aria-label="Open '+esc(info.title||alt)+'">'+im+'</a>';
+  if(info.page)im='<a class="artlink" href="#art/'+info.page+'" aria-label="Open '+esc(info.title||alt)+'">'+im+'<span class="more type">Find out more</span></a>';
   return '<figure>'+im+'<figcaption class="type"><span>Title: '+v("title")+'</span><span>Date: '+v("date")+'</span><span>Notes: '+v("notes")+'</span></figcaption></figure>'}
 
 /* ===== Rendering ===== */

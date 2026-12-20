@@ -534,7 +534,10 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 .shop-gal{align-items:flex-start}
 
 /* ===== Single painting page (#art/<slug>) ===== */
-.artlink{display:block}
+.artlink{display:block;position:relative}
+.artlink .more{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 22px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);color:var(--ink);white-space:nowrap;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 6px 18px -8px rgba(0,0,0,.35);opacity:0;transition:opacity .2s;pointer-events:none}
+.artlink:hover .more,.artlink:focus-visible .more{opacity:1}
+@media(hover:none){.artlink .more{opacity:1;top:auto;bottom:14px;transform:translateX(-50%)}}
 .aw-foot{padding-top:0}
 .aw-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,4vw,64px);align-items:start}
 .aw-left{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:28px}

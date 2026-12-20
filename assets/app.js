@@ -17,7 +17,13 @@ var TOPICS=[
 var ART_GALLERY=["assets/img/art01.jpg","assets/img/art02.jpg","assets/img/art03.jpg","assets/img/art04.jpg","assets/img/art05.jpg","assets/img/art06.jpg","assets/img/art07.jpg","assets/img/art08.jpg","assets/img/art09.jpg","assets/img/art10.jpg","assets/img/art11.jpg","assets/img/art12.jpg"];
 var ORG_GALLERY=["assets/img/org01.jpg","assets/img/org02.jpg","assets/img/org03.jpg"];
 var NEW_GALLERY=["assets/img/series02-04.jpg","assets/img/series02-01.jpg","assets/img/series02-02.jpg","assets/img/series02-03.jpg"];
-var NEW_INFO=[{title:"",date:"December 2026",notes:""},{title:"",date:"November 2026",notes:""},{title:"",date:"November 2026",notes:""},{title:"",date:"November 2026",notes:""}];
+var NEW_INFO=[{title:"Pas de Deux",date:"December 2026",notes:"",page:"pas-de-deux"},{title:"",date:"November 2026",notes:""},{title:"",date:"November 2026",notes:""},{title:"",date:"November 2026",notes:""}];
+/* ===== Painting pages: one entry per painting that has its own page (opens from the gallery at #art/<slug>) ===== */
+var ARTWORKS={
+ "pas-de-deux":{src:"assets/img/series02-04.jpg",series:"Series 02 \u2013 Ambiguity of Awareness",title:"Pas de Deux",date:"December 2026",
+  poemTitle:"Pas de Deux",poemDate:"2026. Dec 20",
+  poem:[["Two birds,", "two souls, ", "two forces", "competing ideals from different sources? ", "Are they fighting or dancing,", "competing or balancing ", "each other.", "Each bird appears as the other's opponent.", "But to the eye of a beholder, they're components", "of a duet,", "a gorgeous pas de deux."], ["Three lines", "each of them intertwines", "with another.", "Each line following their trajectory", "But for a fleeting moment", "when they intersect,", "they share the same coordinate.", "So each others company", "turns into a star-studded harmony."], ["And in the midst of it all,", "between scribbles and walls,", "there's a silence, holding it all."]]}
+};
 var ART_INFO=[{title:"Elephant",date:"October 04, 2026",notes:""},{title:"Red horse and iris",date:"April 10, 2026",notes:""},{title:"Two birds",date:"May 19, 2026",notes:""},{title:"Fish",date:"June 17, 2026",notes:""},{title:"Black cat",date:"June 17, 2026",notes:""},{title:"Blue moon",date:"June 17, 2026",notes:""},{title:"Duck",date:"June 24, 2026",notes:""},{title:"Butterfly",date:"July 10, 2026",notes:""},{title:"Bug",date:"July 11, 2026",notes:""},{title:"Tiger",date:"July 22, 2026",notes:""},{title:"Hill",date:"August 09, 2026",notes:""},{title:"Swans' dance",date:"August 09, 2026",notes:""}];
 var CAL_GALLERY=["assets/img/cal08.jpg","assets/img/cal10.jpg","assets/img/cal01.jpg","assets/img/cal02.jpg","assets/img/cal03.jpg","assets/img/cal04.jpg","assets/img/cal09.jpg","assets/img/cal05.jpg","assets/img/cal06.jpg"];
 var CAL_INFO=[{title:"The cover",notes:"Year 2027 \u2013 Edition 01."},{title:"The letter",notes:"A note printed inside the calendar."},{title:"October on the wall",notes:"The tiger spread, hanging."},{title:"September on the wall",notes:"The beetle spread, hanging."},{title:"Spiral binding",notes:"Wire-o binding with a hanging notch."},{title:"November",notes:"The elephant, seen from the side."},{title:"March",notes:"The red horse and iris."},{title:"October on the desk",notes:"Lays flat next to your coffee."},{title:"September by the lamp",notes:"The beetle spread on a shelf."}];
@@ -27,7 +33,9 @@ var ORG_INFO=[{title:"",date:"",notes:""},{title:"",date:"",notes:""},{title:"",
 function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function calfig(src,info,alt){return '<figure><img src="'+src+'" alt="'+alt+'" loading="lazy"><figcaption class="type"><span>'+esc(info.title)+'</span><span>'+esc(info.notes)+'</span></figcaption></figure>'}
 function fig(src,info,alt){info=info||{};function v(k){return info[k]&&String(info[k]).trim()?esc(info[k]):"-"}
-  return '<figure><img src="'+src+'" alt="'+alt+'" loading="lazy"><figcaption class="type"><span>Title: '+v("title")+'</span><span>Date: '+v("date")+'</span><span>Notes: '+v("notes")+'</span></figcaption></figure>'}
+  var im='<img src="'+src+'" alt="'+alt+'" loading="lazy">';
+  if(info.page)im='<a class="artlink" href="#art/'+info.page+'" aria-label="Open '+esc(info.title||alt)+'">'+im+'</a>';
+  return '<figure>'+im+'<figcaption class="type"><span>Title: '+v("title")+'</span><span>Date: '+v("date")+'</span><span>Notes: '+v("notes")+'</span></figcaption></figure>'}
 
 /* ===== Rendering ===== */
 var app=document.getElementById("app"),chips=document.getElementById("chips"),first=true,lastOrder=null;
@@ -60,11 +68,29 @@ function art(){
     '<div class="titlerow"><h1><mark>Art</mark></h1></div>'+
     '<p class="lead" style="margin-top:14px">Hiya, thanks for visiting my gallery!</p></div></section>'+
   '<section class="sec"><div class="wrap"><p class="type galcap">Series 01 \u2013 Year of 2027</p><div class="gallery">'+ART_GALLERY.map(function(src,n){return fig(src,ART_INFO[n],"Artwork "+(n+1))}).join("")+'</div></div></section>'+
-  '<section class="sec"><div class="wrap"><p class="type galcap">Series 02 \u2013 Ambiguity of Awareness</p><div class="gallery">'+NEW_GALLERY.map(function(src,n){return fig(src,NEW_INFO[n],"New artwork "+(n+1))}).join("")+'</div></div></section>'+
+  '<section class="sec" id="series02"><div class="wrap"><p class="type galcap">Series 02 \u2013 Ambiguity of Awareness</p><div class="gallery">'+NEW_GALLERY.map(function(src,n){return fig(src,NEW_INFO[n],"New artwork "+(n+1))}).join("")+'</div></div></section>'+
   '<section class="sec"><div class="wrap"><p class="type galcap">Series 03 \u2013 Organic</p><div class="gallery land more">'+MORE_GALLERY.map(function(src,n){return fig(src,MORE_INFO[n],"Painting "+(n+1))}).join("")+'</div></div></section>'+
   /* Organic row hidden for now: add it back here with ORG_GALLERY/ORG_INFO */
   '<section class="sec"><div class="wrap"><a class="pill" href="#shop">Visit shop</a></div></section>'+
   stone()+'</div>';
+}
+
+/* ===== Single painting page: poem on the left, big painting on the right ===== */
+function artwork(slug){
+  var a=ARTWORKS[slug]; if(!a){location.hash="#art";return false}
+  var poem=a.poem.map(function(st){return '<p>'+st.map(esc).join('<br>')+'</p>'}).join('');
+  app.innerHTML='<div><section class="sub tight"><div class="wrap">'+
+    '<div class="crumb type"><a href="#home">Home</a><span>/</span><a href="#art">Art</a><span>/</span><span>'+esc(a.title)+'</span></div>'+
+    '</div></section>'+
+  '<section class="sec"><div class="wrap"><a class="btn line aw-back" href="#art" data-back="series02">\u2190 Back to gallery</a></div>'+
+    '<div class="wrap aw-grid">'+
+    '<div class="aw-left">'+
+      '<article class="letter sheet poem"><p class="type lh">'+esc(a.poemTitle)+'<br>'+esc(a.poemDate)+'</p>'+poem+'</article></div>'+
+    '<div class="aw-right"><div class="aw-info type"><span>'+esc(a.title)+'</span><span>'+esc(a.date)+'</span></div>'+
+      '<img class="aw-img" src="'+a.src+'" alt="'+esc(a.title)+', painting by Sujin Park"></div>'+
+  '</div></section>'+stone()+'</div>';
+  lightbox(app.querySelectorAll(".aw-img"));
+  return true;
 }
 
 /* ===== image viewer: click a photo to see it bigger, with close (x) and back/forward arrows ===== */
@@ -191,12 +217,15 @@ function thanks(){
 
 function route(){
   var h=(location.hash||"").replace("#","");
+  var back=returnTo;returnTo=null;
   if(h==="art"){art();renderChips("art")}
+  else if(h.indexOf("art/")===0){if(!artwork(h.slice(4)))return;renderChips("art");var aw=ARTWORKS[h.slice(4)];document.title=aw.title+" | sujinprk"}
   else if(h==="shop"||h==="order"){orderPage();renderChips("shop")}
   else if(h==="thanks"){thanks();renderChips("")}
   else{home();renderChips("")}
-  document.title=({art:"Art | sujinprk",shop:"Shop | sujinprk",order:"Shop | sujinprk",thanks:"Thank you | sujinprk"})[h]||"sujinprk";
+  if(h.indexOf("art/")!==0)document.title=({art:"Art | sujinprk",shop:"Shop | sujinprk",order:"Shop | sujinprk",thanks:"Thank you | sujinprk"})[h]||"sujinprk";
   window.scrollTo(0,0);
+  var tgt=h==="art"&&back&&document.getElementById(back);if(tgt)tgt.scrollIntoView();
   if(!first){app.classList.remove("flip");void app.offsetWidth;app.classList.add("flip")}
   first=false;
 }
@@ -205,5 +234,7 @@ document.addEventListener("wheel",function(e){
   var max=g.scrollWidth-g.clientWidth, x=g.scrollLeft;
   if((e.deltaY>0&&x<max-1)||(e.deltaY<0&&x>1)){e.preventDefault();g.scrollLeft=x+e.deltaY}
 },{passive:false});
+var returnTo=null;
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-back]");if(b)returnTo=b.getAttribute("data-back")});
 window.addEventListener("hashchange",route);
 route();

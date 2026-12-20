@@ -538,15 +538,14 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 .aw-back{margin-bottom:28px}
 .aw-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,4vw,64px);align-items:start}
 .aw-left{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
-.aw-right{min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.aw-info{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:.72rem;line-height:1.5}
+.aw-right{min-width:0;width:100%;max-width:720px;margin-left:auto;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.aw-info{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:.72rem;line-height:1.5}
 .aw-img{display:block;width:100%;max-width:720px;height:auto;box-shadow:0 1px 2px rgba(58,40,22,.3),0 16px 24px -14px var(--shade)}
 .letter.poem{column-count:1;max-width:none;width:100%;padding:36px 48px 34px}
 .letter.poem p{margin-bottom:22px}
 @media(max-width:900px){
   .aw-grid{grid-template-columns:1fr}
-  .aw-right{order:-1;align-items:stretch}
-  .aw-info{align-items:flex-end}
+  .aw-right{order:-1;max-width:none}
   .aw-img{max-width:none}
   .letter.poem{padding:24px 20px}
 }

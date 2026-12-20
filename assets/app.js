@@ -79,15 +79,15 @@ function art(){
 function artwork(slug){
   var a=ARTWORKS[slug]; if(!a){location.hash="#art";return false}
   var poem=a.poem.map(function(st){return '<p>'+st.map(esc).join('<br>')+'</p>'}).join('');
-  /* layout: left = white card with poem/notes; right = painting, then title + date, then back button. No chrome stone on art subpages. */
+  /* layout: left = painting, then title + date, then back button; right = white card with poem/notes. No chrome stone on art subpages. */
   app.innerHTML='<div><section class="sub tight"><div class="wrap">'+
     '<div class="crumb type"><a href="#home">Home</a><span>/</span><a href="#art">Art</a><span>/</span><span>'+esc(a.title)+'</span></div>'+
     '</div></section>'+
   '<section class="sec"><div class="wrap aw-grid">'+
-    '<div class="aw-left"><article class="letter sheet poem"><p class="type lh">'+esc(a.poemTitle)+'<br>'+esc(a.poemDate)+'</p>'+poem+'</article></div>'+
-    '<div class="aw-right"><img class="aw-img" src="'+a.src+'" alt="'+esc(a.title)+', painting by Sujin Park">'+
+    '<div class="aw-art"><img class="aw-img" src="'+a.src+'" alt="'+esc(a.title)+', painting by Sujin Park">'+
       '<div class="aw-info type"><span>Title: '+esc(a.title)+'</span><span>Date: '+esc(a.date)+'</span></div>'+
       '<a class="btn line aw-back" href="#art" data-back="series02">\u2190 Back to gallery</a></div>'+
+    '<div class="aw-poem"><article class="letter sheet poem"><p class="type lh">'+esc(a.poemTitle)+'<br>'+esc(a.poemDate)+'</p>'+poem+'</article></div>'+
   '</div></section></div>';
   lightbox(app.querySelectorAll(".aw-img"));
   return true;

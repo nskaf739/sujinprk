@@ -559,3 +559,6 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
 /* Hot news bullet: Sujin's hand-painted dot in red in front of each item */
 .news-link{display:inline-flex;align-items:flex-start;gap:12px}
 .news-link::before{content:"";flex:none;width:14px;height:13px;margin-top:.28em;background:url("img/news-dot.png") center/contain no-repeat}
+/* poems whose line breaks matter (exactLines:true): never wrap a line; shrink the text on small screens instead */
+.letter.poem.exact p:not(.poem-date){white-space:nowrap}
+@media(max-width:900px){.letter.poem.exact p:not(.poem-date){font-size:min(.95rem,3vw)}}

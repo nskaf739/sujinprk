@@ -21,7 +21,7 @@ var NEW_INFO=[{title:"Pas de Deux",date:"December 2026",notes:"",page:"pas-de-de
 /* ===== Painting pages: one entry per painting that has its own page (opens from the gallery at #art/<slug>) ===== */
 var ARTWORKS={
  "pas-de-deux":{src:"assets/img/series02-04.jpg",series:"Series 02 \u2013 Ambiguity of Awareness",title:"Pas de Deux",date:"December 2026",
-  poemTitle:"Pas de Deux",poemDate:"2026. Dec 20",
+  poemTitle:"Pas de Deux",poemDate:"2026. Dec 20",exactLines:true,
   poem:[["Two birds,", "two souls, ", "two forces", "competing ideals from different sources? ", "Are they fighting or dancing,", "competing or balancing ", "each other.", "Each bird appears as the other's opponent.", "But to the eye of a beholder, they're components", "of a duet,", "a gorgeous pas de deux."], ["Three lines", "each of them intertwines", "with another.", "Each line following their trajectory", "But for a fleeting moment", "when they intersect,", "they share the same coordinate.", "So each others company", "turns into a star-studded harmony."], ["And in the midst of it all,", "between scribbles and walls,", "there's a silence, holding it all."]]}
 };
 var ART_INFO=[{title:"Elephant",date:"October 04, 2026",notes:""},{title:"Red horse and iris",date:"April 10, 2026",notes:""},{title:"Two birds",date:"May 19, 2026",notes:""},{title:"Fish",date:"June 17, 2026",notes:""},{title:"Black cat",date:"June 17, 2026",notes:""},{title:"Blue moon",date:"June 17, 2026",notes:""},{title:"Duck",date:"June 24, 2026",notes:""},{title:"Butterfly",date:"July 10, 2026",notes:""},{title:"Bug",date:"July 11, 2026",notes:""},{title:"Tiger",date:"July 22, 2026",notes:""},{title:"Hill",date:"August 09, 2026",notes:""},{title:"Swans' dance",date:"August 09, 2026",notes:""}];
@@ -88,7 +88,7 @@ function artwork(slug){
     '<div class="aw-art"><img class="aw-img" src="'+a.src+'" alt="'+esc(a.title)+', painting by Sujin Park">'+
       '<div class="aw-info type"><span>Title: '+esc(a.title)+'</span><span>Date: '+esc(a.date)+'</span></div>'+
       '<a class="btn line aw-back" href="#art" data-back="series02">\u2190 Back to gallery</a></div>'+
-    '<div class="aw-poem"><article class="letter sheet poem"><h2 class="poem-title">'+esc(a.poemTitle)+'</h2><p class="poem-date">'+esc(a.poemDate)+'</p>'+poem+'</article></div>'+
+    '<div class="aw-poem"><article class="letter sheet poem'+(a.exactLines?' exact':'')+'"><h2 class="poem-title">'+esc(a.poemTitle)+'</h2><p class="poem-date">'+esc(a.poemDate)+'</p>'+poem+'</article></div>'+
   '</div></section></div>';
   lightbox(app.querySelectorAll(".aw-img"));
   return true;

@@ -556,3 +556,6 @@ footer .type,footer .links a{font-size:.72rem;white-space:nowrap}
   .aw-img{max-width:none}
   .letter.poem{padding:24px 20px}
 }
+/* Hot news bullet: Sujin's hand-painted dot in red in front of each item */
+.news-link{display:inline-flex;align-items:flex-start;gap:12px}
+.news-link::before{content:"";flex:none;width:14px;height:13px;margin-top:.28em;background:url("img/news-dot.png") center/contain no-repeat}
